@@ -17,11 +17,10 @@
     <% else %>
       <p class="fr-error-text fr-text--sm">Aperçu indisponible : image illisible ou corrompue (<%= blob.filename %>).</p>
       <% if respond_to?(:current_user) && current_user&.statut == 'admin' %>
-        <%= button_to "Supprimer cette pièce corrompue",
-                      purge_blob_path(blob.signed_id),
-                      method: :delete,
-                      class: "fr-btn fr-btn--sm fr-btn--tertiary fr-icon-delete-line fr-btn--icon-left fr-mt-1w",
-                      form: { data: { turbo_confirm: "Supprimer définitivement cette pièce jointe corrompue ?" } } %>
+        <%= link_to "Supprimer cette pièce corrompue",
+                    purge_blob_path(blob.signed_id),
+                    data: { turbo_method: :delete, turbo_confirm: "Supprimer définitivement cette pièce jointe corrompue ?" },
+                    class: "fr-btn fr-btn--sm fr-btn--tertiary fr-icon-delete-line fr-btn--icon-left fr-mt-1w" %>
       <% end %>
     <% end %>
   <% end %>
