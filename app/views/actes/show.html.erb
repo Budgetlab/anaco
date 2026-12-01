@@ -167,6 +167,12 @@
                                 (<%= count_images_in_rich_text(acte.commentaire_disponibilite_credits) %>)
                               <% end %>
                             <% end %>
+                            <% if acte.pdf_attached? && current_user.statut == "admin" %>
+                              <%= link_to "Supprimer le PDF",
+                                          delete_pdf_acte_path(acte),
+                                          data: { turbo_method: :delete, turbo_confirm: "Supprimer définitivement le PDF de cet acte ?" },
+                                          class: 'fr-btn fr-btn--secondary fr-icon-delete-line fr-btn--icon-left' %>
+                            <% end %>
                           </div>
                         </div>
                       </div>

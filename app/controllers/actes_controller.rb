@@ -3,9 +3,9 @@ class ActesController < ApplicationController
   include GcsBackupConcern
 
   before_action :authenticate_user!
-  before_action :authenticate_admin!, only: [:synthese_utilisateurs, :ajout_actes, :import, :import_actes_organismes, :pdf_en_cours, :admin_backup, :generate_backup, :download_backup, :destroy_backup, :export_organisme_2026, :import_from_backup, :import_historique]
+  before_action :authenticate_admin!, only: [:synthese_utilisateurs, :ajout_actes, :import, :import_actes_organismes, :pdf_en_cours, :admin_backup, :generate_backup, :download_backup, :destroy_backup, :export_organisme_2026, :import_from_backup, :import_historique, :delete_pdf]
   before_action :authenticate_dcb_or_cbr, only: [:index, :new, :create, :edit, :destroy, :acte_actions]
-  before_action :set_acte, only: [:edit, :update, :show, :destroy, :show_modal, :modal_delete,:modal_cloture_preinstruction, :cloture_pre_instruction, :modal_pre_instruction, :renvoie_instruction, :validate_acte, :modal_renvoie_validation, :acte_actions, :generate_pdf]
+  before_action :set_acte, only: [:edit, :update, :show, :destroy, :show_modal, :modal_delete,:modal_cloture_preinstruction, :cloture_pre_instruction, :modal_pre_instruction, :renvoie_instruction, :validate_acte, :modal_renvoie_validation, :acte_actions, :generate_pdf, :delete_pdf]
   before_action :authorize_show!, only: [:show]
   before_action :set_variables_form, only: [:edit, :validate_acte]
   before_action :set_variables_filtres, only: [:index, :historique, :tableau_de_bord, :synthese_temporelle, :synthese_anomalies, :synthese_suspensions]
@@ -1168,6 +1168,16 @@ class ActesController < ApplicationController
 
     redirect_to acte_path(@acte),
                 notice: "Le PDF est en cours de création. #{view_context.link_to('Réactualisez la page', acte_path(@acte))} dans quelques instants pour pouvoir télécharger le document.".html_safe
+  end
+
+  def delete_pdf
+    if @acte.pdf_attached?
+      @acte.pdf_files.purge
+      @acte.update_column(:pdf_generation_status, 'none')
+      redirect_to acte_path(@acte), notice: "Le PDF a été supprimé."
+    else
+      redirect_to acte_path(@acte), alert: "Aucun PDF à supprimer."
+    end
   end
 
   private

@@ -89,6 +89,7 @@ Rails.application.routes.draw do
       end
       member do
         post :generate_pdf
+        delete :delete_pdf
         get :export
         get :download_attachments
       end
