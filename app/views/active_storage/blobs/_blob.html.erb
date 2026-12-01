@@ -1,6 +1,29 @@
 <figure class="attachment attachment--<%= blob.representable? ? "preview" : "file" %> attachment--<%= blob.filename.extension %>">
   <% if blob.representable? %>
-    <%= image_tag blob.representation(resize_to_limit: [2048, 1536], quality: 95).processed.url %>
+    <%
+      # Garde-fou : une pièce jointe corrompue (ex. upload interrompu, PNG invalide)
+      # ne doit pas faire tomber toute la page en 500. On tente la variante ;
+      # en cas d'échec de traitement (ImageMagick), on affiche un message et on log.
+      representation_url =
+        begin
+          blob.representation(resize_to_limit: [2048, 1536], quality: 95).processed.url
+        rescue => e
+          Rails.logger.warn("[ActiveStorage blob ##{blob.id} key=#{blob.key}] variante impossible (#{e.class}: #{e.message})")
+          nil
+        end
+    %>
+    <% if representation_url %>
+      <%= image_tag representation_url %>
+    <% else %>
+      <p class="fr-error-text fr-text--sm">Aperçu indisponible : image illisible ou corrompue (<%= blob.filename %>).</p>
+      <% if respond_to?(:current_user) && current_user&.statut == 'admin' %>
+        <%= button_to "Supprimer cette pièce corrompue",
+                      purge_blob_path(blob.signed_id),
+                      method: :delete,
+                      class: "fr-btn fr-btn--sm fr-btn--tertiary fr-icon-delete-line fr-btn--icon-left fr-mt-1w",
+                      form: { data: { turbo_confirm: "Supprimer définitivement cette pièce jointe corrompue ?" } } %>
+      <% end %>
+    <% end %>
   <% end %>
 
   <figcaption class="attachment__caption">
