@@ -103,6 +103,26 @@
                 <%= render 'acte_details', acte: acte %>
               <% end %>
 
+              <% if current_user.statut == 'admin' %>
+                <% corrupt_blobs = corrupt_rich_text_blobs(acte.commentaire_disponibilite_credits) %>
+                <% if corrupt_blobs.any? %>
+                  <div class="fr-alert fr-alert--warning fr-mt-2w">
+                    <h3 class="fr-alert__title">Pièce(s) jointe(s) corrompue(s) dans les observations</h3>
+                    <p>Ces images ne peuvent pas s'afficher (fichier illisible). Vous pouvez les supprimer :</p>
+                    <ul class="fr-btns-group fr-mt-2w">
+                      <% corrupt_blobs.each do |blob| %>
+                        <li>
+                          <%= link_to "Supprimer « #{blob.filename} »",
+                                      purge_blob_path(blob.signed_id),
+                                      data: { turbo_method: :delete, turbo_confirm: "Supprimer définitivement cette pièce jointe corrompue ?" },
+                                      class: "fr-btn fr-btn--sm fr-btn--secondary fr-icon-delete-line fr-btn--icon-left" %>
+                        </li>
+                      <% end %>
+                    </ul>
+                  </div>
+                <% end %>
+              <% end %>
+
               <% if acte.etat == 'clôturé' && current_user.statut == "admin" %>
                 <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--icon-left  fr-mt-2w">
                   <li>

@@ -15,13 +15,10 @@
     <% if representation_url %>
       <%= image_tag representation_url %>
     <% else %>
+      <%# Le bouton de suppression ne peut pas vivre ici : ActionText sanitize le
+          contenu rendu et retire les attributs data-turbo-*. Il est affiché dans
+          un bloc admin dédié sur la page show (hors rich text). %>
       <p class="fr-error-text fr-text--sm">Aperçu indisponible : image illisible ou corrompue (<%= blob.filename %>).</p>
-      <% if respond_to?(:current_user) && current_user&.statut == 'admin' %>
-        <%= link_to "Supprimer cette pièce corrompue",
-                    purge_blob_path(blob.signed_id),
-                    data: { turbo_method: :delete, turbo_confirm: "Supprimer définitivement cette pièce jointe corrompue ?" },
-                    class: "fr-btn fr-btn--sm fr-btn--tertiary fr-icon-delete-line fr-btn--icon-left fr-mt-1w" %>
-      <% end %>
     <% end %>
   <% end %>
 

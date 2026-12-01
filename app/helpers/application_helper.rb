@@ -311,6 +311,29 @@ module ApplicationHelper
     doc.css('action-text-attachment[content-type^="image"]').count
   end
 
+  # Retourne les blobs d'images d'un rich text dont la variante ne peut pas être
+  # générée (fichier illisible / corrompu). Sert à proposer leur suppression à
+  # l'admin dans un bloc dédié, hors du contenu ActionText (qui sanitize les
+  # contrôles interactifs comme data-turbo-method).
+  def corrupt_rich_text_blobs(rich_text)
+    return [] if rich_text.blank?
+    return [] unless rich_text.respond_to?(:embeds)
+
+    rich_text.embeds.map(&:blob).compact.select do |blob|
+      next false unless blob.representable?
+
+      begin
+        blob.representation(resize_to_limit: [2048, 1536], quality: 95).processed
+        false
+      rescue StandardError
+        true
+      end
+    end
+  rescue StandardError => e
+    Rails.logger.warn("[corrupt_rich_text_blobs] #{e.class}: #{e.message}")
+    []
+  end
+
   def nature_chorus_prefixes
     {
       'Bail' => '20',
