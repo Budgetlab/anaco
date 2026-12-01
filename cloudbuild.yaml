@@ -20,6 +20,20 @@ steps:
       ]
     secretEnv: ["RAILS_KEY"]
 
+  - id: "deploy to cloud run"
+    name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - "run"
+      - "deploy"
+      - "${_SERVICE_NAME}"
+      - "--platform=managed"
+      - "--region=${_REGION}"
+      - "--image=gcr.io/${PROJECT_ID}/${_SERVICE_NAME}"
+      - "--add-cloudsql-instances=${_CLOUD_SQL_CONNECTION_NAME}"
+      - "--allow-unauthenticated"
+      - "--quiet"
+
 substitutions:
   _REGION: europe-west1
   _SERVICE_NAME: anaco
