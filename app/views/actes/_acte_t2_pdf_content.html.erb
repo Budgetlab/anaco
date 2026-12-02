@@ -131,7 +131,9 @@
   <% when 'Enveloppe limitative' %>
     <%= render 'actes/t2_sections/show_enveloppe_limitative', acte: acte, td: td %>
   <% when 'Référentiel' %>
-    <%= render 'actes/t2_sections/show_referentiel', acte: acte, td: td %>
+    <div class="pdf-compact-table">
+      <%= render 'actes/t2_sections/show_referentiel', acte: acte, td: td %>
+    </div>
   <% end %>
 
 

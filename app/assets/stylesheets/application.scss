@@ -574,3 +574,22 @@ a.fr-tag[aria-pressed=true]::after{
   color: var(--text-action-high-blue-france) !important;
   background-color: var(--background-action-low-blue-france) !important;
 }
+
+/* Tableaux larges (ex. section Référentiel) compactés pour tenir en largeur
+   dans le PDF A4 portrait. Scopé sous #containPDF (wrapper du PDF T2) et
+   .pdf-compact-table, donc sans effet sur les pages HTML. */
+#containPDF .pdf-compact-table {
+  table {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 8px;
+  }
+
+  th,
+  td {
+    padding: 2px 3px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+}
