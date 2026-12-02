@@ -61,6 +61,7 @@
     <p class="fr-badge fr-badge--blue-ecume">Préinstruction : Oui</p>
   <% end %>
 
+  <div class="pdf-compact-table">
   <div class="fr-table fr-table--no-caption fr-table--no-scroll">
     <div class="fr-table__wrapper">
       <div class="fr-table__container">
@@ -110,6 +111,7 @@
       </div>
     </div>
   </div>
+  </div>
 
   <%# — T2 nature-specific details section — %>
   <%# Un acte T2 peut ne pas avoir de t2_detail persisté (import, ancien acte…).
@@ -117,24 +119,24 @@
       puissent lire td.<attribut> sans planter. Même approche que _acte_details_t2. %>
   <% td = acte.t2_detail || acte.build_t2_detail %>
 
-  <% case acte.nature %>
-  <% when 'Annexe financière' %>
-    <%= render 'actes/t2_sections/show_annexe_financiere', acte: acte, td: td %>
-  <% when 'ISP' %>
-    <%= render 'actes/t2_sections/show_isp', acte: acte, td: td %>
-  <% when 'Fongibilité asymétrique' %>
-    <%= render 'actes/t2_sections/show_fongibilite_asymetrique', acte: acte, td: td %>
-  <% when 'Marché' %>
-    <%= render 'actes/t2_sections/show_marche', acte: acte, td: td %>
-  <% when 'Mesure transversale' %>
-    <%= render 'actes/t2_sections/show_mesure_transversale', acte: acte, td: td %>
-  <% when 'Enveloppe limitative' %>
-    <%= render 'actes/t2_sections/show_enveloppe_limitative', acte: acte, td: td %>
-  <% when 'Référentiel' %>
-    <div class="pdf-compact-table">
+  <div class="pdf-compact-table">
+    <% case acte.nature %>
+    <% when 'Annexe financière' %>
+      <%= render 'actes/t2_sections/show_annexe_financiere', acte: acte, td: td %>
+    <% when 'ISP' %>
+      <%= render 'actes/t2_sections/show_isp', acte: acte, td: td %>
+    <% when 'Fongibilité asymétrique' %>
+      <%= render 'actes/t2_sections/show_fongibilite_asymetrique', acte: acte, td: td %>
+    <% when 'Marché' %>
+      <%= render 'actes/t2_sections/show_marche', acte: acte, td: td %>
+    <% when 'Mesure transversale' %>
+      <%= render 'actes/t2_sections/show_mesure_transversale', acte: acte, td: td %>
+    <% when 'Enveloppe limitative' %>
+      <%= render 'actes/t2_sections/show_enveloppe_limitative', acte: acte, td: td %>
+    <% when 'Référentiel' %>
       <%= render 'actes/t2_sections/show_referentiel', acte: acte, td: td %>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 
 
   <div class="fr-grid-row fr-grid-row--gutters">
@@ -201,6 +203,7 @@
   %>
   <% if criteres.any? %>
     <div class="fr-h6 fr-my-3w">Critères de contrôle</div>
+    <div class="pdf-compact-table">
     <div class="fr-table fr-table--no-caption fr-table--bordered fr-table--no-scroll">
       <div class="fr-table__wrapper">
         <div class="fr-table__container">
@@ -225,6 +228,7 @@
           </div>
         </div>
       </div>
+    </div>
     </div>
   <% end %>
 
