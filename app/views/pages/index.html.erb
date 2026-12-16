@@ -15,6 +15,20 @@
       </div>
     </div>
 
+    <% if @afficher_voeux %>
+      <div class="fr-notice fr-notice--noel fr-mb-3w">
+        <div class="fr-container">
+          <div class="fr-notice__body">
+            <div>
+              <h2 class="fr-notice__title">Belle et heureuse année <%= @annee_voeux %> !</h2>
+              <p class="fr-notice__desc">Toute l’équipe d’ANACO vous adresse ses meilleurs vœux. Nous espérons que cette année sera marquée par des progrès, avec de nouvelles fonctionnalités pour vous accompagner toujours mieux dans vos missions.<br>
+                Merci pour votre engagement quotidien et continuons à faire évoluer ensemble cette application !</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
     <div class="fr-grid-row fr-grid-row--gutters">
       <div class="fr-col-12 fr-col-lg-6">
         <div class="fr-card fr-card--shadow">

@@ -10,6 +10,10 @@ class PagesController < ApplicationController
   # page d'accueil suivi global des avis par phase selon le profil
   def index
     @statut_user = current_user.statut
+    # Bandeau des vœux affiché du 1er au 15 janvier (heure de Paris)
+    aujourdhui = Time.find_zone('Europe/Paris').today
+    @afficher_voeux = aujourdhui.month == 1 && aujourdhui.day <= 15
+    @annee_voeux = aujourdhui.year
     # chargement des avis
     @bops_actifs = @statut_user == 'admin' ? bops_actifs(Bop.all, @annee).count : current_user.bops_actifs(@annee).count
     # Fenêtre d'ouverture de la phase courante, dérivée directement de la table
